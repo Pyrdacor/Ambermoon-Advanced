@@ -71,23 +71,29 @@ def write_png(path, rows, palette, scale=1):
         f.write(png)
 
 
-def read_png(path):
-    """Minimal PNG reader (8 bit RGB/RGBA, not interlaced). Returns (width, height, rows of (r, g, b))."""
+def read_png(path, alpha=False):
+    """Minimal PNG reader (8 bit RGB/RGBA or indexed with 1/2/4/8 bit, not interlaced). Returns (width, height,
+    rows of (r, g, b)), with alpha rows of (r, g, b, a) (a = 255 without transparency)."""
     data = open(path, 'rb').read()
     assert data[:8] == b'\x89PNG\r\n\x1a\n'
-    p, idat = 8, b''
+    p, idat, plte, trns = 8, b'', b'', b''
     while p < len(data):
         n, tag = struct.unpack('>I4s', data[p:p + 8])
         body = data[p + 8:p + 8 + n]
         if tag == b'IHDR':
             w, h, depth, ctype, _, _, interlace = struct.unpack('>IIBBBBB', body)
-            assert depth == 8 and ctype in (2, 6) and not interlace, 'only 8 bit RGB/RGBA, not interlaced'
+            assert not interlace and ((ctype in (2, 6) and depth == 8) or (ctype == 3 and depth in (1, 2, 4, 8))), \
+                'only 8 bit RGB/RGBA or indexed, not interlaced'
+        elif tag == b'PLTE':
+            plte = body
+        elif tag == b'tRNS':
+            trns = body
         elif tag == b'IDAT':
             idat += body
         p += 12 + n
-    bpp = 3 if ctype == 2 else 4
+    bpp = {2: 3, 6: 4, 3: 1}[ctype]                         # bytes per pixel for the filters (at least 1)
+    stride = w * bpp if ctype != 3 else (w * depth + 7) // 8
     raw = zlib.decompress(idat)
-    stride = w * bpp
     rows, prev, o = [], bytearray(stride), 0
     for _ in range(h):
         f = raw[o]
@@ -106,7 +112,18 @@ def read_png(path):
             elif f == 4:
                 pa, pb, pc = abs(b - c), abs(a - c), abs(a + b - 2 * c)
                 line[i] = (line[i] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 0xff
-        rows.append([tuple(line[x * bpp:x * bpp + 3]) for x in range(w)])
+        if ctype == 3:
+            px = []
+            for x in range(w):
+                bit = x * depth
+                v = (line[bit >> 3] >> (8 - depth - (bit & 7))) & ((1 << depth) - 1)
+                rgb = tuple(plte[v * 3:v * 3 + 3])
+                px.append(rgb + ((trns[v] if v < len(trns) else 255),) if alpha else rgb)
+            rows.append(px)
+        elif alpha:
+            rows.append([tuple(line[x * bpp:x * bpp + 3]) + ((line[x * bpp + 3] if bpp == 4 else 255),) for x in range(w)])
+        else:
+            rows.append([tuple(line[x * bpp:x * bpp + 3]) for x in range(w)])
         prev = line
     return w, h, rows
 

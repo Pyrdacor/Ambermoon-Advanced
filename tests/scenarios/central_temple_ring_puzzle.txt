@@ -1,0 +1,148 @@
+# Central temple (map 485): ring puzzle.
+# Ring A (outer, gap N at the start) turns counter-clockwise with switch A (16,4),
+# ring B (inner, gaps N+W at the start) clockwise with switch B (14,18).
+# Vars: 480-484 levers 1-5 (they lock after one use), 485/486 ring A, 487/488 ring B, 489 monitor read
+
+wait 2500
+cheat godmode
+# arrival over the north stairs of map 483 (the automap of 485 is explored in the initial savegame)
+goto 483 20 18
+dismissall 8000
+screenshot ct_arrival
+
+# monitor: riddle text, question, then the miniature map
+cheat teleport 485 14 10 down
+wait 1200
+screenshot ct_monitor_text
+trigger 14 11 Hand
+wait 1000
+screenshot ct_monitor_riddle
+dismiss
+wait 800
+yes
+wait 1500
+var 489 1
+screenshot ct_monitor_map
+trigger 14 11 Hand
+wait 1000
+screenshot ct_monitor_showmap
+closewindow
+wait 800
+
+# the other monitors show the map from the start
+cheat teleport 485 23 10 right
+wait 1200
+screenshot ct_map_monitor
+trigger 24 10 Hand
+wait 1500
+screenshot ct_map_monitor_automap
+closewindow
+wait 800
+
+# lightning of lever 4 (12,9): hurt and back to (13,9)
+cheat teleport 485 13 9 left
+wait 1200
+screenshot ct_lightning_view
+cheat teleport 485 14 9 down
+wait 1200
+trigger 12 9 Move
+wait 2500
+dismissall 8000
+state
+screenshot ct_lightning_hit
+
+# switch A: gap N -> W
+cheat teleport 485 16 5 up
+wait 1200
+trigger 16 4 Hand
+wait 1500
+var 485 1
+var 486 0
+cheat teleport 485 14 5 down
+wait 1200
+screenshot ct_ringA_north_closed
+cheat teleport 485 5 14 right
+wait 1200
+screenshot ct_ringA_west_open
+
+# 2x2 lightning block behind the west gap of ring B (still open before switch B): hurt and back to (8,14)
+cheat teleport 485 7 14 right
+wait 1200
+trigger 10 15 Move
+wait 2500
+dismissall 8000
+state
+
+# switch B: gaps N+W -> E+N
+cheat teleport 485 14 19 up
+wait 1200
+screenshot ct_switchB
+trigger 14 18 Hand
+wait 1500
+var 487 1
+var 488 0
+cheat teleport 485 19 14 right
+wait 1200
+screenshot ct_ringB_east_open
+
+# lever 4 off -> lightning (12,9) gone
+cheat teleport 485 18 8 up
+wait 1200
+screenshot ct_lever4_before
+trigger 18 7 Hand
+wait 1000
+screenshot ct_lever4_text
+dismissall 5000
+var 483 1
+screenshot ct_lever4_after
+# the lever chain (15) is deactivated now (no automap special), a second use does nothing
+eventbit 485 15 1
+trigger 18 7 Hand
+wait 1000
+screenshot ct_lever4_locked
+var 483 1
+cheat teleport 485 14 9 down
+wait 1200
+trigger 12 9 Move
+wait 1500
+dismissall 5000
+state
+cheat teleport 485 13 9 left
+wait 1200
+screenshot ct_lightning_gone
+
+# lever 5: purple lightning appears, monitor wall gone, monitor chain deactivated
+cheat teleport 485 18 15 up
+wait 1200
+trigger 18 14 Hand
+wait 1000
+screenshot ct_lever5_text
+dismissall 5000
+var 484 1
+eventbit 485 16 1
+# the monitor chain (9) is deactivated, so the automap no longer shows it as special
+eventbit 485 9 1
+cheat teleport 485 14 10 down
+wait 1200
+screenshot ct_monitor_removed
+trigger 14 11 Hand
+wait 1000
+state
+cheat teleport 485 10 13 up
+wait 1200
+screenshot ct_purple_lightning
+trigger 11 11 Move
+wait 2500
+dismissall 8000
+state
+
+# portal 3
+cheat teleport 485 14 14 up
+wait 1200
+trigger 14 16 Move
+wait 1500
+screenshot ct_portal3
+dismissall 8000
+state
+wait 500
+exit

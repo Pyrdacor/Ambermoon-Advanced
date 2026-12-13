@@ -26,6 +26,7 @@ Each check prints `PASS`/`FAIL`, at the end a summary like
 | `screenshot <name>` | save `Screenshots/<name>.png` next to the executable |
 | `state` | print map, position, window, popup and battle state |
 | `var <index> [0\|1]` | print/check a global variable |
+| `eventbit <map> <chain> [0\|1]` | print/check the event bit of a chain (1-based, 1 = deactivated) |
 | `count <item> [amount]` | print/check the amount of an item in the party |
 | `waitbattle [timeout ms]` | wait until a battle starts, presses Return on popups meanwhile ("Wollt ihr kämpfen?" → Ja) |
 | `yes` | answer a decision popup with yes (Return) |
@@ -64,3 +65,12 @@ Observed in the remake: after the lever (11,7), (10,6), (11,6) and (12,6) are wa
 The lever's tile changes (to 50/52) set the background tile, so the curved wall pieces 666-669 stay
 visible and the player stands half behind them on (10,6)/(12,6). Before the lever (10,6)/(12,6) can be
 entered from the upper room (which is also reachable from map 276).
+
+## Central temple ring puzzle (map 485)
+
+| Script | Case | Result 2026-12-13 |
+|---|---|---|
+| `central_temple_ring_puzzle.txt` | arrival over the 483 stairs, monitor (text, question, miniature map, automap with the lightning as traps), a map monitor (24,10), switches A/B turn the rings, lightning hurts and pushes back, lever 4 removes lightning, lever 5 adds the purple lightning and removes the monitor, used levers and the monitor deactivate their chains (event bits), portal 3 text | 11/11 |
+
+Runs with `cheat godmode`: the lightning (50-74 damage) kills the single level 1 hero of the initial savegame.
+`key Up` does not move the party in 3D, so the tile events are started with `trigger x y Move` / `Hand`.
