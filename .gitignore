@@ -1,3 +1,5 @@
 *.bak
 *.backup
 german/Amberfiles/*.exe
+whdload/__pycache__/
+releases/whdload/

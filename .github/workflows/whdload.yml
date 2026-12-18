@@ -1,0 +1,117 @@
+# Builds the WHDLoad slave and the WHDLoad packages of Ambermoon Advanced (whdload/build.sh) from the releases in
+# releases/<language>/ambermoon_advanced_<language>_X.XX_extracted.lha.
+#
+# Trigger: a push to main that changes a release archive or whdload/ (the newest version in releases/), or by hand
+# (Actions -> whdload -> Run workflow) with a version.
+#
+# The slave is assembled on Windows with code_changes/vasmm68k_mot.exe (vasm has no public source and no Linux
+# binaries any more), the LHA archives are made on Linux with jlha. The packages are the artifacts of the run, and
+# they are attached to a draft release "Ambermoon Advanced X.XX (WHDLoad)" (tag whdload-vX.XX), which is published by
+# hand.
+
+name: whdload
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "releases/*/ambermoon_advanced_*_extracted.lha"
+      - "whdload/**"
+      - ".github/workflows/whdload.yml"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "The version of Ambermoon Advanced (X.XX), empty: the newest in releases/"
+        required: false
+
+permissions:
+  contents: write # the draft release
+
+concurrency:
+  group: whdload-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  slave:
+    name: Slave
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: No CRLF conversion
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v5
+
+      - name: Determine version
+        id: version
+        run: |
+          version="${{ github.event.inputs.version }}"
+          if [ -z "$version" ]; then
+            version=$(ls releases/*/ambermoon_advanced_*_extracted.lha | sed -E 's/.*_([1-9]\.[0-9]{2})_extracted\.lha$/\1/' |
+              sort -V | tail -1)
+          fi
+          if [[ ! "$version" =~ ^[1-9]\.[0-9]{2}$ ]]; then
+            echo "::error::The version '$version' does not have the form X.XX"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Version: $version"
+
+      - name: Build the slave
+        env:
+          PYTHON: python
+        run: bash whdload/build.sh slave "${{ steps.version.outputs.version }}" out
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: slave
+          path: out/slave
+
+  package:
+    name: Packages
+    needs: slave
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.slave.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install lha
+        run: sudo apt-get update && sudo apt-get install -y jlha-utils
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: slave
+          path: out/slave
+
+      - name: Build the packages
+        run: bash whdload/build.sh package "$VERSION" out
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ambermoon-advanced-${{ env.VERSION }}-whdload
+          path: out/*.lha
+
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="whdload-v$VERSION"
+          # the releases with this tag (a draft has no tag yet: it is found by the tag it will get)
+          releases=$(gh api "repos/${{ github.repository }}/releases?per_page=100" --jq ".[] | select(.tag_name == \"$tag\")")
+          if [ -n "$(echo "$releases" | jq -c 'select(.draft == false)')" ]; then
+            echo "::warning::The release $tag is published already: the packages are only artifacts of this run"
+            exit 0
+          fi
+          # a new run replaces the draft of the same version
+          for id in $(echo "$releases" | jq -r 'select(.draft) | .id'); do
+            gh api -X DELETE "repos/${{ github.repository }}/releases/$id" >/dev/null
+          done
+          gh release create "$tag" out/*.lha --draft --target "${{ github.sha }}" \
+            --title "Ambermoon Advanced $VERSION (WHDLoad)" \
+            --notes "WHDLoad packages of Ambermoon Advanced $VERSION (german, english): installed already, copy the drawer AmbermoonAdvanced to the hard disk and start it. Slave 2.5 (unofficial, based on 2.3 of Harry/Wepl), needs WHDLoad 18 or newer. WHDLoad writes the saved games when the game is left: leave it with Quit in the options or the quit key F10. Made by whdload/build.sh from ${{ github.sha }}."
