@@ -63,11 +63,15 @@ OBJ_PODEST_TOP = struct.pack('>IHBBBBHH', 0xe0000088, PODEST_TOP_TEX, 1, 20, 32,
 OBJ_PODEST = struct.pack('>IHBBBBHH', 0xe0000080, PODEST_TEX, 1, 20, 32, 33, 96, PODEST_HEIGHT)
 OBJ_PODEST_BASE = struct.pack('>IHBBBBHH', 0xe0000308, PODEST_BASE_TEX, 1, 0, 32, 32, 96, 96)
 G_PODEST = 23
+PODEST_SUNK_TEX, G_PODEST_SUNK = 418, 24        # its top in the floor after the podest has sunk (texture 362 with the four slots)
+OBJ_PODEST_SUNK = struct.pack('>IHBBBBHH', 0xe0000308, PODEST_SUNK_TEX, 1, 0, 32, 32, 96, 96)
 W_MONITOR_TEXT = 113                    # screen with text (overlay 129)
 W_MONITOR_MAP = 118                     # new: screen with the miniature of map 485 (overlay 159)
 OVL_MONITOR_MAP = 159
 W_PLAIN, W_ARCH = 101, 103
-W_SWITCH_OFF, W_SWITCH_ON = 104, 105    # desert city switch (overlays 120/121)
+# round switch of the rings with four lever positions, clockwise: walls 119-122 with the overlays 160-163
+RING_SWITCH = ['up_left', 'up_right', 'down_right', 'down_left']
+W_RING_SWITCH, OVL_RING_SWITCH = 119, 160
 G_TELEPORTER = 5
 
 # ------------------------------------------------------------------ global variables
@@ -219,6 +223,10 @@ def cond_use_item(item):
     return word(word(ev(0x0d, 0x07, 1), 6, item), 8, 0xffff)
 
 
+def cond_has_item(item):
+    return word(word(ev(0x0d, 0x06, 1, 1), 6, item), 8, 0xffff)
+
+
 def remove_item(item):
     return word(ev(0x0e, 0x06, 0, 1), 6, item)
 
@@ -230,7 +238,6 @@ def text(n, trigger=3):
 HAND = word(ev(0x0d, 0x0e, 1), 8, 0xffff)
 EYE_OR_HAND = word(word(ev(0x0d, 0x17, 1), 6, 3), 8, 0xffff)
 TRAP = ev(0x06, 0x00, 0x01, 0x03, 50)        # no ailment, whole party, both genders, 50 base damage
-DELAY = word(ev(0x19), 6, 400)
 EYE = word(ev(0x0d, 0x14, 1), 8, 0xffff)
 
 
@@ -272,24 +279,30 @@ class Chain:
         return events
 
 
+def ring_switch_wall(state, clockwise):
+    """Both levers start at the upper left. The one of ring B points between the two gaps of the ring."""
+    return W_RING_SWITCH + (state if clockwise else -state % 4)
+
+
 def ring_chain(switch, gaps, v0, v1, two_gaps):
-    """Turns a ring by one step. State s = v1 * 2 + v0, gap(s) = gaps[s] (and gaps[s - 1] with two gaps)."""
-    c = Chain(7, switch).add(HAND, change_tile(*switch, W_SWITCH_ON))
+    """Turns a ring by one step. State s = v1 * 2 + v0, gap(s) = gaps[s] (and gaps[s - 1] with two gaps).
+    The lever of the switch turns along with the ring."""
+    c = Chain(7, switch).add(HAND)
 
     def step(s):
         closing = gaps[(s - 1) % 4] if two_gaps else gaps[s]
         opening = gaps[(s + 1) % 4]
         n = (s + 1) % 4
-        return [change_tile(*closing, W_PLAIN), change_tile(*opening, 0), set_var(v0, n & 1), set_var(v1, n >> 1)]
+        return [change_tile(*switch, ring_switch_wall(n, two_gaps)), change_tile(*closing, W_PLAIN),
+                change_tile(*opening, 0), set_var(v0, n & 1), set_var(v1, n >> 1)]
 
     c.add(cond_var(v1, 1), ('else', 'b1_0'),
           cond_var(v0, 1), ('else', 's2'),
-          *step(3), ('goto', 'tail'),
-          ('label', 's2'), *step(2), ('goto', 'tail'),
+          *step(3), ('end',),
+          ('label', 's2'), *step(2), ('end',),
           ('label', 'b1_0'), cond_var(v0, 1), ('else', 's0'),
-          *step(1), ('goto', 'tail'),
-          ('label', 's0'), *step(0),
-          ('label', 'tail'), DELAY, change_tile(*switch, W_SWITCH_OFF))
+          *step(1), ('end',),
+          ('label', 's0'), *step(0))
     return c
 
 
@@ -365,8 +378,15 @@ def map_monitors_chain():
     return Chain(7, *MAP_MONITORS).add(EYE_OR_HAND, ev(0x1c, 0x08))
 
 
+GREY_PORTAL_STONE = 562
+
+
 def portal3_chain():
-    return Chain(0, PORTAL3).add(cond_var(V_PORTALS, 1), text(5, 1), teleport(PORTAL3[0], PORTAL3[1] - 1, 2))
+    """Pushes the party back like portal 2 without its stone (text 1). With the grey portal stone (it is kept) there is
+    the hint to episode 5 (text 5) instead."""
+    return Chain(0, PORTAL3).add(
+        cond_var(V_PORTALS, 1), cond_has_item(GREY_PORTAL_STONE), ('else', 'no stone'), text(5, 1), ('goto', 'back'),
+        ('label', 'no stone'), text(1, 1), ('label', 'back'), teleport(PORTAL3[0], PORTAL3[1] - 1, 2))
 
 
 # the last chain, so the other chain indices (event bits) don't change. The podest is smaller than its tile, so the party
@@ -387,10 +407,10 @@ def podest_chain():
     c.add(('label', 'check'))
     for item in items:
         c.add(cond_var(V_PLATE[item], 1), ('else', 'inserted'))
-    c.add(set_var(V_PORTALS, 1), event_bit(MAP, PODEST_CHAIN), music(29), text(10), shake(12), delay(300), shake(20), change_tile(*PODEST, 0), shake(8), delay(600))
+    c.add(set_var(V_PORTALS, 1), event_bit(MAP, PODEST_CHAIN), music(29), text(10), music(255), shake(12), delay(300), shake(20), change_tile(*PODEST, G_PODEST_SUNK), shake(8), delay(600))
     for p in (PORTAL1, PORTAL2, PORTAL3):
         c.add(change_tile(*p, G_TELEPORTER), delay(350))
-    c.add(text(11), music(255), ('end',),
+    c.add(text(11), ('end',),
           ('label', 'inserted'), text(9))
     return c
 
@@ -458,8 +478,8 @@ def build_map(raw):
         set_tile(*c, W_PLAIN)
     for c in FORMER_LIGHTNING:
         set_tile(*c, 0)
-    set_tile(*SWITCH_A, W_SWITCH_OFF)
-    set_tile(*SWITCH_B, W_SWITCH_OFF)
+    set_tile(*SWITCH_A, W_RING_SWITCH)
+    set_tile(*SWITCH_B, W_RING_SWITCH)
     set_tile(*MONITOR, W_MONITOR_TEXT)
     for c in MAP_MONITORS:
         assert m.tiles[tile_index(m, *c)] in (W_PLAIN, W_MONITOR_MAP), c
@@ -518,6 +538,7 @@ def build_automap(src):
 
 # ------------------------------------------------------------------ graphics
 MONITOR_PNG = os.path.join(HERE, '..', 'screen_temple_map.png')     # 32x24 RGBA in palette 55, colour 0 transparent
+PODEST_SUNK_PNG = os.path.join(HERE, '..', 'temple_podest_sunk.png')    # 32x32, same palette
 PODEST_TOP_PNG = os.path.join(HERE, '..', 'temple_podest_top.png')  # 32x32, same palette (vault top 312 with four slots)
 
 
@@ -594,7 +615,7 @@ def build_labdata(raw):
     lab.walls = lab.walls[:BASE_WALLS]
     objs = []
     for o in (OBJ_LIGHTNING_WALK, OBJ_LIGHTNING_BLOCK, OBJ_LEVER_OFF, OBJ_LEVER_ON, OBJ_LAMP, OBJ_PODEST_TOP,
-              OBJ_PODEST, OBJ_PODEST_BASE):
+              OBJ_PODEST, OBJ_PODEST_BASE, OBJ_PODEST_SUNK):
         lab.objects.append(bytearray(o))
         objs.append(len(lab.objects))
 
@@ -613,11 +634,17 @@ def build_labdata(raw):
     assert len(lab.object_groups) == G_LAMP
     lab.object_groups.append(group([(255, 255, PODEST_HEIGHT, objs[5]), (255, 255, 0, objs[6]), (255, 255, 0, objs[7])]))
     assert len(lab.object_groups) == G_PODEST
+    lab.object_groups.append(group([(255, 255, 0, objs[8])]))
+    assert len(lab.object_groups) == G_PODEST_SUNK
     header, ovs = lab.walls[116 - 100 - 1]           # wall 116: screen like the other building screens
     ovs = [bytearray(o) for o in ovs]
     ovs[0][1] = OVL_MONITOR_MAP
     lab.walls.append((bytearray(header), ovs))
     assert len(lab.walls) == W_MONITOR_MAP - 100
+    header = lab.walls[104 - 100 - 1][0]             # wall 104: switch of the desert city
+    for i in range(len(RING_SWITCH)):
+        lab.walls.append((bytearray(header), [bytearray([1, OVL_RING_SWITCH + i, 48, 26, 32, 22])]))    # 1 = colour 0 is transparent
+    assert len(lab.walls) == W_RING_SWITCH + len(RING_SWITCH) - 101
     return ld.serialize(lab)
 
 
@@ -710,8 +737,12 @@ def main():
     objects3 = amb.read_container(os.path.join(DATA, '3Object3D.amb'))
     files = {i: objects3[i] for i in (LIGHTNING_TEX, LAMP_TEX, PODEST_BASE_TEX)}
     files[PODEST_TOP_TEX] = texture_from_png(PODEST_TOP_PNG, 32, 32)
+    files[PODEST_SUNK_TEX] = texture_from_png(PODEST_SUNK_PNG, 32, 32)
     bp.amnp_set('2Object3D.amb', files)
-    bp.amnp_set('2Overlay3D.amb', {OVL_MONITOR_MAP: monitor_overlay()})
+    overlays = {OVL_MONITOR_MAP: monitor_overlay()}
+    for i, name in enumerate(RING_SWITCH):
+        overlays[OVL_RING_SWITCH + i] = texture_from_png(os.path.join(HERE, '..', 'temple_ring_switch_%s.png' % name), 32, 22)
+    bp.amnp_set('2Overlay3D.amb', overlays)
 
     write_texts()
     bp.run('AmbermoonTextManager', '-i', DATA, os.path.join(DATA, 'AllTexts'), '-f', '2Map_texts.amb')

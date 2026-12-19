@@ -82,11 +82,19 @@ wait 800
 screenshot cp_room_after
 
 # the teleporters work now
+# portal 3 without the grey portal stone: pushed back (text 1), with it: hint to episode 5 (text 5), the stone is kept
+trigger 14 16 Move
+wait 1200
+screenshot cp_portal3_no_stone
+dismissall 5000 700
+state
+cheat give 562 1
 trigger 14 16 Move
 wait 1200
 screenshot cp_portal3_text
 dismissall 5000 700
 state
+count 562 1
 trigger 12 14 Move
 wait 1500
 state
