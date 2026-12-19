@@ -115,6 +115,7 @@ Details are in the items further down.
 - [x] Looking through walls in the immersive mode (2026-12-19, Ambermoon.net 49470c1b): the view is much wider there, so the corners of the near plane were farther away than the party is from a wall. The near plane is closer now in the immersive mode (`Context.CalculateDepthScale3D`), the picture stays the same otherwise. Measured at a wall on map 405 in 24 views, the normal mode is pixel-identical on 7 views. Rest (simulated random walk on 18 maps, about 33 million steps): never in the immersive mode any more (5-10 % of the steps before on maps with low walls), in 0.01-0.04 % of the steps in the normal mode. There it happens when the party passes very close to a wall corner; the wall height hardly matters. Seen in the normal mode on 345, 346 and 380, left as it is on purpose.
 - [x] Podest not centred (maps 485 and 380, 2026-12-19, Ambermoon.net 371875e7): standing 3D objects were moved towards the camera to be drawn in front of the floor, which also moved them sideways against flat objects (podest plates) when they were not in the middle of the screen. `Billboard3DShader.cs` only changes the depth now. Compared on 10 maps before/after. The support also stuck through the plate: flat objects ignored the order of the object group, now they use the same depth offset (`Billboard3DShader.cs`, `RenderMap3D.cs`, 2026-12-19, 49470c1b).
 - [x] Brown rectangle over the left part of the 3D view (map 485): fixed 2026-12-19 in Ambermoon.net (7606f4f3). The scroll loop of the automap was only ended by the normal exit, not by the script command `closewindow`, so with the mouse at the screen edge it drew the map area over the 3D view. Right click and key were never affected. `closewindow` now closes the automap like the player does.
+- [ ] Giving several items to an NPC (2026-12-19): the chain removes n-1 items and then consumes 1 from the chosen slot. If that slot is already empty (items split over several slots), the remake crashed (fixed in `Conversations.cs`, the item is taken from another slot) and the Amiga writes amount 255 into the empty slot and subtracts a wrong weight (`Remove_item`). NPC 79 consumes first and removes the rest afterwards now. Same order in NPC 10, 46, 71 and 75, still to be changed there for the Amiga.
 - [x] Wise man house (map 482): the player stood half inside the shelf on the corner (6,5). Tileset 7 tile 0x1d4 is blocking now, also in the maps 442, 443 and 451 (2026-10-30). The chair was already fixed.
 - [x] Laser trap is noticed by Clairvoyance although its condition is not met: already fixed in the remake (23ee6720, conditions are evaluated before a trap/spinner is reported, e.g. the lasers of map 380 with vars 336-341). Checked 2026-10-29.
 - [x] Eye cursor near lockpick doors in the Gral temple shows the spinner text: no bug. In map 475 the corners (25,18), (27,18), (25,20), (27,20) of the door room are spinners; looking at them from next to a door shows text 58 like on the Amiga (own tile first, then the tile in front). Looking at the door opens the door (tested 2026-10-29).
@@ -169,17 +170,17 @@ Order and details: `000 Plan Episode 4.md`, milestones M1–M4.
 - [x] Portal 3 (485, (14,16)): pushes the party back 1 tile with text 1 without the grey portal stone (562), like portal 2. With the stone "coming in Episode 5" text 5, then back as well, the stone is kept (2026-12-19). Like the other two it is off until the podest is activated (2026-12-19).
 
 ### 2.3 Morag progression and balancing (M3)
-- [ ] **Shard economy:** the budget sheet lists 46 shards obtainable now and about 525 planned; the goal is about 600 without grinding.
+- [ ] **Shard economy:** the budget sheet lists 270 shards obtainable now and 235 planned (505 in total, 2026-12-19, the 4 shards from S'Eren for the airship quest are not in it); the goal is about 600 without grinding. The wise man (NPC 79) takes 10/15/20/25/30 = 100 shards per character for level 50 -> 55 now as planned (2026-12-19, before 10/20/30/40/50 = 150), tested in the remake up to level 55.
   - Drops from council lizards, golems, the giant lizard and the bosses.
   - Temple chests.
-  - Random battles on all Morag world maps (513 and 526 have none yet).
+  - Random battles on all Morag world maps (checked 2026-12-19: 513, 515, 516, 518, 522, 523, 526 and 528 have none yet; the other 8 maps only have a ring of battle tiles around the palace or city entrance).
   - Hide shards, add them to monsters.
 - [ ] **Level-gated equipment 51–55** ([Waffenlevel.md]): the item byte, the item window and the check are done (see 1.). All three boss weapons (energy sword 556, energy bow 559, energy staff 560) have minimum level 51 (2026-11-08). Still to set in the data: the Rebellenklinge 52.
 - [ ] **Elemental weapons in the data** (most are set, see the list in 1.):
   - Feuerbrand (276) stays spirit (decided 2026-10-29, with fire it would be useless in Luminor's tower).
   - New Sandschwert (earth). There is no Eisschwert; the Eisstab (465) has water.
   - [x] Flamberge (428, fire), Waldbogen (473, wind), Necromanten Dolch (237, undead), Geisterstab (477, spirit) and the undead row of the element table are done (2026-10-28). Energy bow (559) and energy staff (560) spirit like the energy sword (2026-11-08).
-- [ ] Are there element change spell scrolls anywhere?
+- [x] The element change scrolls (items 525-528, mystic) were in no chest, at no merchant and in no map event. The library of the wise man (merchant 25) sells 3 of each now (2026-12-19).
 - [ ] Monster immunity flags in the data: only the dust devil (98, $39) has them so far. Decide which other monsters get some.
 - [x] New item icons follow the style of the originals (2026-11-02): no outline, shadow to the lower right in color 26, diagonal corners in color 27. Changed: 211 (also without the red cross), 226, 227, 231, 233, 239, 241-245, 247-255, 257, 264-266.
 - [x] Icons (2026-11-02): 239, 240 and 243 edited by hand, 211 is now a green pearl, new icon 267 is an amber pearl for item 446 "Stein der Erkenntnis".
@@ -222,7 +223,8 @@ Order and details: `000 Plan Episode 4.md`, milestones M1–M4.
   - S'Ebi at the Fountain of Life → "Horus" → 10 all-heal vials in Burnville.
   - Baron Karsten's diary → reward and teleporters.
 - [ ] Prison: furniture in the cells (torture room), more stones at the broken wall (needs gfx).
-- [ ] Wise man house: Sage and alchemy scrolls ([Hauptstadt.md]). Map 482 only has the exit event.
+- [x] Wise man house (482): sage and spell scrolls ([Hauptstadt.md]). Done (2026-12-19): two doors in the north wall of the upper left room instead of the cabinets, left the sage (place 78, 250 to identify, 25 to tell SLP), right the library (place 79, merchant 25). 23 different scrolls from healing, alchemy and mystic, see the Places sheet. Not tested yet: Amiga, English.
+- [x] Immersive mode of the remake, 2D maps (2026-12-19): the expanded portraits covered the upper rows, so a north wall at the map border could never be seen (482, 455). The view starts below the portraits and the bar now and shows 9 rows (`Global.SetMap2DView`). With collapsed portraits nothing changed. Also fixed: if the immersive mode was toggled near the edge of a world map part, the party was not in the center of the view and was moved by some tiles at the next map transition (`CenterPlayerOnWorldMap`).
 - [ ] Can Kasimir (or others) be revived in the mystic boss room? Is a camp possible?
 - [ ] Episode 5:
   - Pirate encounters on the sea ([4 Todo.md]) (decided 2026-10-14).
