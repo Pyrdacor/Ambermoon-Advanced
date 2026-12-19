@@ -193,8 +193,8 @@ Order and details: `000 Plan Episode 4.md`, milestones M1–M4.
 - [ ] New items ([000Reihenfolge.md]).
 
 ### 2.4 Quests, temples, polish (M4)
-- [ ] S'Ebi texts (only possible after the prison).
-- [ ] S'Ebi quest or reward. Rescuing him is optional, so maybe something better than a shard (sabotage idea in [4 Todo.md]).
+- [x] S'Ebi texts: party member 17 has texts for the prison, the hideout, joining, leaving and the hangar plan (checked 2026-12-19).
+- [x] S'Ebi quest = sabotage of the airship (hideout S'Eren NPC 78 -> hangar 454 -> airship 486 -> back to S'Eren for the reward). It could not be finished: chain 9 of map 486 (steering, sets var 468) was on no tile. Fixed 2026-12-19: it is on (6,3) in front of the steering wheel, and text 12 (S'Ebi works on the steering) is shown before text 13. Scenario test airship_sabotage 15/15 in the remake, not tested on the Amiga.
 - [ ] Rebel side quests ([Levelgrenze.md]):
   - Poisoning quest in the tavern.
   - Eavesdropping in the hangar → digging site → chest and fight. Reward: Rebellenklinge or gold.

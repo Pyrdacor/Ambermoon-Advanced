@@ -1,0 +1,136 @@
+# Airship sabotage with S'Ebi (party member 17): prison 479 -> hideout 481 -> hangar 454 -> airship 486 -> reward.
+# Vars: 409 S'Ebi gave the shards, 467 S'Eren explained the plan, 468 sabotage done, 469 reward received.
+# netsrak: the rebels only speak moranian. The guards are beaten with the win cheat.
+
+wait 2000
+cheat netsrak
+
+# free S'Ebi in the prison with his real conversation events (542 = his equipment), then he waits in the hideout
+cheat give 542 1
+cheat teleport 479 15 4 up
+wait 1200
+dismissall 8000 700
+interact 6
+talkwait 15000 700
+leave
+talkwait 8000 600
+interact 6
+talkwait 15000 700
+giveitem 542
+talkwait 15000 700
+talkwait 8000 600
+state
+
+# hideout: S'Ebi gives the shards and joins the party
+goto 481 8 6
+wait 800
+dismissall 8000 700
+state
+interact 1
+talkwait 15000 700
+takeitems
+talkwait 8000 600
+join
+talkwait 15000 700
+leave
+talkwait 8000 600
+var 409 1
+var 467 0
+state
+screenshot as_joined
+
+# S'Eren explains the plan
+talk 78
+talkwait 20000 700
+leave
+talkwait 8000 600
+var 467 1
+var 468 0
+
+# hangar: board the airship
+goto 454 18 18
+wait 600
+trigger 18 19 Move
+talkwait 15000 1200
+state
+screenshot as_aboard
+eventbit 486 1 1
+cheat godmode
+
+# the steering before the guards are dead: hint text 10
+trigger 6 3 Move
+wait 800
+screenshot as_hint_guards
+dismissall 8000 600
+var 468 0
+
+# the guards (won with the win cheat)
+walkto 6 13 fight
+settle 20000
+walkto 8 12 fight
+settle 20000
+walkto 5 11 fight
+settle 20000
+walkto 6 9 fight
+settle 20000
+walkto 8 6 fight
+settle 20000
+
+# the way up to the deck is still open: hint text 11
+trigger 6 3 Move
+wait 800
+screenshot as_hint_deck
+dismissall 8000 600
+var 468 0
+
+# the bomb from the chest (8,5)
+trigger 8 5 Hand
+wait 1200
+takeloot
+wait 800
+dismissall 8000 700
+count 558 1
+# seal the way up to the deck (4,5), the explosion follows in the middle corridor (6,9)
+walkto 4 5
+wait 600
+screenshot as_bomb
+dismissall 10000 1500
+state
+eventbit 486 7 1
+count 558 0
+walkto 6 9
+wait 1800
+dismissall 10000 1200
+eventbit 486 8 1
+screenshot as_exploded
+# the steering
+walkto 6 5
+wait 500
+screenshot as_front
+walkto 6 3
+wait 900
+screenshot as_text12
+dismiss
+wait 900
+screenshot as_text13
+dismissall 10000 1200
+var 468 1
+state
+screenshot as_landed
+
+# the reward in the hideout (S'Eren, text 10)
+goto 481 8 6
+wait 800
+dismissall 8000 600
+talk 78
+talkwait 15000 700
+takeitems
+talkwait 8000 700
+leave
+talkwait 8000 600
+var 469 1
+count 545
+count 532 1
+count 557 1
+state
+exit

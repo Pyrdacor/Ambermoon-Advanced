@@ -76,3 +76,12 @@ entered from the upper room (which is also reachable from map 276).
 
 Runs with `cheat godmode`: the lightning (50-74 damage) kills the single level 1 hero of the initial savegame.
 `key Up` does not move the party in 3D, so the tile events are started with `trigger x y Move` / `Hand`.
+
+## Airship sabotage (maps 479, 481, 454, 486)
+
+| Script | Case | Result 2026-12-19 |
+|---|---|---|
+| `airship_sabotage.txt` | free S'Ebi (479), he joins in the hideout (481), S'Eren explains the plan, board the airship in the hangar (454), hints at the steering while guards are alive / the deck is open, guards, bomb, explosion, steering (6,3), landing on 521, reward | 15/15 |
+
+Negative control: with the map data before the fix (`26da832a`) the last part fails, nothing happens at the steering and var 468 stays 0.
+The rebels only speak moranian, so the script uses `cheat netsrak`. The guards are beaten with the win cheat.
