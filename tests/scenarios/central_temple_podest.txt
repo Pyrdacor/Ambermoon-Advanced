@@ -1,0 +1,94 @@
+# Central temple (map 485): podest (14,14) in the inner room and the three teleporters.
+# Plates: 547 yellow, 548 blue, 549 green, 550 red. Vars: 490-493 plates inserted, 494 teleporters active.
+# The plates are used on the podest tile itself (chain 61). The podest is smaller than its tile, the party can step on it.
+
+wait 2500
+cheat godmode
+cheat give 547 1
+cheat give 548 1
+cheat give 549 1
+cheat give 550 1
+
+# the teleporters are off at the start (no text, no teleport)
+cheat teleport 485 13 13 right
+wait 1000
+trigger 14 16 Move
+trigger 12 14 Move
+trigger 16 14 Move
+wait 600
+state
+screenshot cp_room_before
+
+# podest: hint text with the eye, nothing with the hand
+cheat teleport 485 14 12 down
+wait 800
+screenshot cp_podest
+cheat teleport 485 14 13 down
+wait 800
+trigger 14 14 Hand
+wait 300
+state
+trigger 14 14 Eye
+wait 800
+screenshot cp_hint
+dismissall 5000 700
+
+# not from the tile in front of the podest
+cheat teleport 485 14 13 down
+wait 800
+useitem 549
+wait 1200
+screenshot cp_not_in_front
+closewindow
+wait 600
+count 549 1
+var 492 0
+
+# insert the plates (any order)
+# (the teleport cheat refuses tiles with an object, so arrive with the teleporter of the tower 405)
+cheat teleport 405 13 10 down
+wait 1000
+dismissall 8000 700
+trigger 13 11 Move
+wait 1500
+state
+useitem 549
+wait 1800
+screenshot cp_inserted
+dismissall 5000 700
+count 549 0
+var 492 1
+var 494 0
+useitem 547
+wait 1800
+dismissall 5000 700
+count 547 0
+useitem 550
+wait 1800
+dismissall 5000 700
+count 550 0
+eventbit 485 61 0
+
+# last plate: text, quake, the podest vanishes, the teleporters appear
+useitem 548
+wait 1800
+screenshot cp_last_text
+dismissall 15000 3500
+count 548 0
+var 494 1
+eventbit 485 61 1
+cheat teleport 485 14 13 down
+wait 800
+screenshot cp_room_after
+
+# the teleporters work now
+trigger 14 16 Move
+wait 1200
+screenshot cp_portal3_text
+dismissall 5000 700
+state
+trigger 12 14 Move
+wait 1500
+state
+wait 300
+exit

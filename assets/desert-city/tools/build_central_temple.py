@@ -17,7 +17,10 @@ Puzzle:
 - The automap of 485 is fully explored in the initial savegame (Save.00/Automap.amb).
 - Labdata 44 is shared with map 484 (ancient building): the ceiling lamps there (LAMPS_484) are placed here too.
 
-Global variables 480-489 (see GLOBAL_VARS).
+- The podest (14,14) in the middle of the inner room takes the four coloured plates (items 547-550) in any order and
+  removes them. The fourth plate makes the podest sink into the floor and the three teleporters appear.
+
+Global variables 480-494 (see GLOBAL_VARS).
 """
 import os
 import struct
@@ -54,6 +57,12 @@ LAMP_TEX = 262                          # ceiling lamp 32x32, from 3Object3D (la
 OBJ_LAMP = struct.pack('>IHBBBBHH', 0x00000100, LAMP_TEX, 1, 0, 32, 32, 96, 96)
 LAMP_Z = 420 - 96                       # top at the ceiling (wall height of labdata 44 is 420)
 G_LAMP = 22
+PODEST_TEX, PODEST_BASE_TEX, PODEST_TOP_TEX = 360, 361, 417     # podest of the ancient vault (380, labdata 40, group 9), own top
+PODEST_HEIGHT = 66                      # 99 in the vault, but there the walls are lower (270 instead of 420), the top would be at eye level
+OBJ_PODEST_TOP = struct.pack('>IHBBBBHH', 0xe0000088, PODEST_TOP_TEX, 1, 20, 32, 32, 96, 96)
+OBJ_PODEST = struct.pack('>IHBBBBHH', 0xe0000080, PODEST_TEX, 1, 20, 32, 33, 96, PODEST_HEIGHT)
+OBJ_PODEST_BASE = struct.pack('>IHBBBBHH', 0xe0000308, PODEST_BASE_TEX, 1, 0, 32, 32, 96, 96)
+G_PODEST = 23
 W_MONITOR_TEXT = 113                    # screen with text (overlay 129)
 W_MONITOR_MAP = 118                     # new: screen with the miniature of map 485 (overlay 159)
 OVL_MONITOR_MAP = 159
@@ -65,6 +74,8 @@ G_TELEPORTER = 5
 V_LEVER = {1: 480, 2: 481, 3: 482, 4: 483, 5: 484}
 V_A0, V_A1, V_B0, V_B1 = 485, 486, 487, 488
 V_MONITOR = 489
+V_PLATE = {547: 490, 548: 491, 549: 492, 550: 493}      # yellow, blue, green, red
+V_PORTALS = 494
 GLOBAL_VARS = {
     480: 'Central temple (485): floor lever 1 (10,7) on, lightning group 1 off',
     481: 'Central temple (485): floor lever 2 (18,21) on, lightning group 2 off',
@@ -76,10 +87,16 @@ GLOBAL_VARS = {
     487: 'Central temple (485): position of ring B, bit 0 (0 N+W, 1 E+N, 2 S+E, 3 W+S; clockwise)',
     488: 'Central temple (485): position of ring B, bit 1',
     489: 'Central temple (485): monitor (14,11) read, shows the miniature map',
+    490: 'Central temple (485): yellow plate (547) in the podest (14,14)',
+    491: 'Central temple (485): blue plate (548) in the podest (14,14)',
+    492: 'Central temple (485): green plate (549) in the podest (14,14)',
+    493: 'Central temple (485): red plate (550) in the podest (14,14)',
+    494: 'Central temple (485): podest sunk, the three teleporters are active',
 }
 
 # ------------------------------------------------------------------ layout
 SWITCH_A, SWITCH_B, MONITOR, PORTAL3 = (16, 4), (14, 18), (14, 11), (14, 16)
+PORTAL1, PORTAL2, PODEST = (12, 14), (16, 14), (14, 14)
 MAP_MONITORS = [(24, 10), (4, 10), (4, 18), (24, 18), (12, 4), (12, 24), (16, 24)]   # show the map from the start, stay
 NEW_WALLS = [(14, 17), (13, 18), (15, 18)]     # the south door of the inner room is gone, walls beside switch B
 RING_A = [(14, 6), (6, 14), (14, 22), (22, 14)]     # gap positions in turning order (counter-clockwise)
@@ -119,7 +136,6 @@ FORMER_LIGHTNING = [(12, 5), (13, 5)]
 
 DIRS = {(0, -1): 0, (1, 0): 1, (0, 1): 2, (-1, 0): 3}
 
-OBSOLETE_TEXTS = [8]        # 'lever locked' (until 2026-12-13, the levers deactivate their chain now)
 TEXTS = {
     3: ('"ZWEI KREISE DREHEN SICH UM EINEN."^"FINDET EUREN WEG IN DAS INNERE DES KLEINEN."',
         '"TWO CIRCLES TURN AROUND ONE MORE."^"FIND YOUR WAY TO THE SMALL ONE\'S CORE."'),
@@ -137,6 +153,20 @@ TEXTS = {
         '(DIESES PORTAL WIRD IN EPISODE 5 GEÖFFNET.)',
         'THE PORTAL FLICKERS BRIEFLY, BUT NOTHING HAPPENS. IT DOES NOT SEEM TO BE READY YET.^^'
         '(THIS PORTAL WILL OPEN IN EPISODE 5.)'),
+    8: ('~LEAD~ BEGUTACHTET DAS PODEST IN DER MITTE DES RAUMES EINE WEILE LANG UND MEINT DANN:^^'
+        '"ICH SEHE HIER VIER SCHLITZE. VIELLEICHT SOLLTEN WIR DIE FARBIGEN PLATTEN HINEINSTECKEN."',
+        '~LEAD~ EXAMINES THE PEDESTAL IN THE MIDDLE OF THE ROOM FOR A WHILE AND THEN SAYS:^^'
+        '"I CAN SEE FOUR SLOTS HERE. MAYBE WE SHOULD INSERT THE COLOURED PLATES."'),
+    9: ('~INVN~ STECKT DIE PLATTE IN EINEN DER SCHLITZE. SIE GLEITET HINEIN UND RASTET MIT EINEM LEISEN KLICKEN EIN.',
+        '~INVN~ INSERTS THE PLATE INTO ONE OF THE SLOTS. IT SLIDES IN AND LOCKS INTO PLACE WITH A SOFT CLICK.'),
+    10: ('ALS ~INVN~ DIE LETZTE PLATTE EINSTECKT, ERTÖNT TIEF IM INNEREN DES PODESTES EIN DUMPFES KLACKEN. EINEN '
+         'AUGENBLICK LANG IST ES STILL, DANN BEGINNT PLÖTZLICH DER GANZE RAUM ZU BEBEN.',
+         'AS ~INVN~ INSERTS THE LAST PLATE, A DULL CLACK SOUNDS DEEP INSIDE THE PEDESTAL. FOR A MOMENT ALL IS SILENT, '
+         'THEN THE WHOLE ROOM SUDDENLY BEGINS TO QUAKE.'),
+    11: ('DAS PODEST IST LANGSAM IM BODEN VERSUNKEN. KAUM WAR ES VERSCHWUNDEN, SIND MIT EINEM LAUTEN KNISTERN DREI '
+         'PORTALE IM RAUM ENTSTANDEN.',
+         'THE PEDESTAL HAS SLOWLY SUNK INTO THE FLOOR. AS SOON AS IT WAS GONE, THREE PORTALS APPEARED IN THE ROOM WITH '
+         'A LOUD CRACKLE.'),
 }
 
 
@@ -173,6 +203,26 @@ def teleport(x, y, d, transition=1, target=MAP):
     return word(ev(0x01, x, y, d, 0xff, transition), 6, target)
 
 
+def delay(ms):
+    return word(ev(0x19), 6, ms)
+
+
+def shake(n):
+    return word(ev(0x1b), 6, n)
+
+
+def music(song):
+    return ev(0x14, 0, song)
+
+
+def cond_use_item(item):
+    return word(word(ev(0x0d, 0x07, 1), 6, item), 8, 0xffff)
+
+
+def remove_item(item):
+    return word(ev(0x0e, 0x06, 0, 1), 6, item)
+
+
 def text(n, trigger=3):
     return ev(0x04, 0xff, trigger, 0, 0, n)
 
@@ -181,6 +231,7 @@ HAND = word(ev(0x0d, 0x0e, 1), 8, 0xffff)
 EYE_OR_HAND = word(word(ev(0x0d, 0x17, 1), 6, 3), 8, 0xffff)
 TRAP = ev(0x06, 0x00, 0x01, 0x03, 50)        # no ailment, whole party, both genders, 50 base damage
 DELAY = word(ev(0x19), 6, 400)
+EYE = word(ev(0x0d, 0x14, 1), 8, 0xffff)
 
 
 class Chain:
@@ -315,7 +366,33 @@ def map_monitors_chain():
 
 
 def portal3_chain():
-    return Chain(3, PORTAL3).add(text(5, 1), teleport(PORTAL3[0], PORTAL3[1] - 1, 2))
+    return Chain(0, PORTAL3).add(cond_var(V_PORTALS, 1), text(5, 1), teleport(PORTAL3[0], PORTAL3[1] - 1, 2))
+
+
+# the last chain, so the other chain indices (event bits) don't change. The podest is smaller than its tile, so the party
+# can step on the tile in both engines and use the plates there (like in the ancient vault)
+PODEST_CHAIN = 61
+
+
+def podest_chain():
+    """Eye: hint text. Using a plate removes it. The first event must be a cursor condition with an else branch, the
+    Amiga only then looks for a use item condition. The fourth plate activates the teleporters."""
+    c = Chain(7, PODEST).add(EYE, ('else', 'use547'), text(8), ('end',))
+    items = sorted(V_PLATE)
+    for i, item in enumerate(items):
+        c.add(('label', 'use%d' % item), cond_use_item(item))
+        if i + 1 < len(items):
+            c.add(('else', 'use%d' % items[i + 1]))
+        c.add(remove_item(item), set_var(V_PLATE[item], 1), ('goto', 'check'))
+    c.add(('label', 'check'))
+    for item in items:
+        c.add(cond_var(V_PLATE[item], 1), ('else', 'inserted'))
+    c.add(set_var(V_PORTALS, 1), event_bit(MAP, PODEST_CHAIN), music(29), text(10), shake(12), delay(300), shake(20), change_tile(*PODEST, 0), shake(8), delay(600))
+    for p in (PORTAL1, PORTAL2, PORTAL3):
+        c.add(change_tile(*p, G_TELEPORTER), delay(350))
+    c.add(text(11), music(255), ('end',),
+          ('label', 'inserted'), text(9))
+    return c
 
 
 # ------------------------------------------------------------------ map 485
@@ -357,7 +434,14 @@ def build_map(raw):
                 e[8:10] = struct.pack('>H', remap[mm.w(e, 8)])
             events.append(e)
         heads.append(remap[head])
-        automap.append(m.automap[k])
+        automap.append(0 if k < 2 else m.automap[k])    # teleporters: the object group 5 has the automap type
+        if k < 2:                                       # only active once the podest is gone
+            first = events[remap[head]]
+            if not (first[0] == 0x0d and first[1] == 0 and mm.w(first, 6) == V_PORTALS):
+                e = cond_var(V_PORTALS, 1)
+                mm.set_next(e, remap[head])
+                heads[-1] = len(events)
+                events.append(e)
     kept_tiles = {}
     for y in range(1, 28):
         for x in range(1, 28):
@@ -380,7 +464,9 @@ def build_map(raw):
     for c in MAP_MONITORS:
         assert m.tiles[tile_index(m, *c)] in (W_PLAIN, W_MONITOR_MAP), c
         set_tile(*c, W_MONITOR_MAP)
-    set_tile(*PORTAL3, G_TELEPORTER)
+    for c in (PORTAL1, PORTAL2, PORTAL3):           # appear when the podest has sunk
+        set_tile(*c, 0)
+    set_tile(*PODEST, G_PODEST)
     for i, c in enumerate(RING_A):
         set_tile(*c, 0 if i == 0 else W_PLAIN)
     for i, c in enumerate(RING_B):
@@ -404,6 +490,8 @@ def build_map(raw):
     chains += [lever_chain(n, tiles) for n in sorted(LEVERS)]
     chains += [lightning_chain(t, lever, purple, entry) for t, (g, lever, purple, entry) in sorted(tiles.items())
                if entry]
+    chains.append(podest_chain())
+    assert len(heads) + len(chains) == PODEST_CHAIN
     assert len(heads) + 3 == MONITOR_CHAIN
     for c in chains:
         es = c.build(len(events))
@@ -430,6 +518,7 @@ def build_automap(src):
 
 # ------------------------------------------------------------------ graphics
 MONITOR_PNG = os.path.join(HERE, '..', 'screen_temple_map.png')     # 32x24 RGBA in palette 55, colour 0 transparent
+PODEST_TOP_PNG = os.path.join(HERE, '..', 'temple_podest_top.png')  # 32x32, same palette (vault top 312 with four slots)
 
 
 def palette55():
@@ -468,14 +557,11 @@ def write_monitor_png(rows):
     open(MONITOR_PNG, 'wb').write(png)
 
 
-def monitor_overlay():
-    """Overlay 159 from screen_temple_map.png (Robert edits it by hand). Colours must be the 16 colours of palette 55
-    (colour 3 and 12 are the same, 3 is used), transparent pixels become colour 0. Without the PNG the placeholder is
-    written as PNG first."""
-    if not os.path.exists(MONITOR_PNG):
-        write_monitor_png(placeholder_overlay_rows())
-    w, h, px = tx.read_png(MONITOR_PNG, alpha=True)
-    assert (w, h) == (32, 24), (w, h)
+def texture_from_png(path, width, height):
+    """Texture from a PNG that Robert edits by hand. Colours must be the 16 colours of palette 55 (colour 3 and 12 are
+    the same, 3 is used), transparent pixels become colour 0."""
+    w, h, px = tx.read_png(path, alpha=True)
+    assert (w, h) == (width, height), (path, w, h)
     pal = palette55()
     index = {}
     for i in range(15, 0, -1):          # lower index wins for equal colours (3 before 12)
@@ -487,10 +573,18 @@ def monitor_overlay():
             if a < 128:
                 row.append(0)
                 continue
-            assert (r, g, b) in index, 'pixel (%d,%d) colour %02x%02x%02x is not in palette 55' % (x, y, r, g, b)
+            assert (r, g, b) in index, '%s: pixel (%d,%d) colour %02x%02x%02x is not in palette 55' % (
+                os.path.basename(path), x, y, r, g, b)
             row.append(index[(r, g, b)])
         rows.append(row)
-    return tx.encode_texture(rows, 32)
+    return tx.encode_texture(rows, width)
+
+
+def monitor_overlay():
+    """Overlay 159 from screen_temple_map.png. Without the PNG the placeholder is written as PNG first."""
+    if not os.path.exists(MONITOR_PNG):
+        write_monitor_png(placeholder_overlay_rows())
+    return texture_from_png(MONITOR_PNG, 32, 24)
 
 
 def build_labdata(raw):
@@ -499,7 +593,8 @@ def build_labdata(raw):
     lab.object_groups = lab.object_groups[:BASE_GROUPS]
     lab.walls = lab.walls[:BASE_WALLS]
     objs = []
-    for o in (OBJ_LIGHTNING_WALK, OBJ_LIGHTNING_BLOCK, OBJ_LEVER_OFF, OBJ_LEVER_ON, OBJ_LAMP):
+    for o in (OBJ_LIGHTNING_WALK, OBJ_LIGHTNING_BLOCK, OBJ_LEVER_OFF, OBJ_LEVER_ON, OBJ_LAMP, OBJ_PODEST_TOP,
+              OBJ_PODEST, OBJ_PODEST_BASE):
         lab.objects.append(bytearray(o))
         objs.append(len(lab.objects))
 
@@ -516,6 +611,8 @@ def build_labdata(raw):
     assert len(lab.object_groups) == G_LEVER_ON
     lab.object_groups.append(group([(255, 255, LAMP_Z, objs[4])]))
     assert len(lab.object_groups) == G_LAMP
+    lab.object_groups.append(group([(255, 255, PODEST_HEIGHT, objs[5]), (255, 255, 0, objs[6]), (255, 255, 0, objs[7])]))
+    assert len(lab.object_groups) == G_PODEST
     header, ovs = lab.walls[116 - 100 - 1]           # wall 116: screen like the other building screens
     ovs = [bytearray(o) for o in ovs]
     ovs[0][1] = OVL_MONITOR_MAP
@@ -529,9 +626,6 @@ def write_texts():
         d = os.path.join(root, '2Map_texts.amb', str(MAP))
         existing = sorted(os.listdir(d))
         assert len(existing) >= 3, existing
-        for n in OBSOLETE_TEXTS:
-            if os.path.exists(os.path.join(d, '%03d.txt' % n)):
-                os.remove(os.path.join(d, '%03d.txt' % n))
         for n, t in TEXTS.items():
             with open(os.path.join(d, '%03d.txt' % n), 'w', encoding='utf-8-sig', newline='') as f:
                 f.write(t[lang])
@@ -566,6 +660,32 @@ def build_lamps_484(raw):
     return mm.serialize(m)
 
 
+# ------------------------------------------------------------------ map 483 (city surface): stairs into 484
+CITY_MAP = 483
+STAIRS_483 = {(8, 10): (8, 9), (8, 30): (8, 22)}        # north-west and south-west building, looking south like (32,10)
+CITY_CHAINS = 27                                        # chains before the two stairs were added
+
+
+def build_stairs_483(raw):
+    """Teleports on the stairs of the western buildings, copies of chain 13 (stairs (32,10) of the north-east one)."""
+    m = mm.parse(raw)
+    if len(m.heads) > CITY_CHAINS:                      # already done
+        assert len(m.heads) == CITY_CHAINS + len(STAIRS_483)
+        return raw
+    template = m.events[m.heads[12]]
+    assert template.hex() == '01150902ff0001e400ffffff'
+    for (x, y), (tx_, ty) in STAIRS_483.items():
+        i = tile_index(m, x, y)
+        assert m.tiles[i] == 104 and m.tiles[i + 1] == 0, (x, y)
+        e = bytearray(template)
+        e[1], e[2] = tx_, ty
+        m.heads.append(len(m.events))
+        m.events.append(e)
+        m.automap.append(m.automap[12])
+        m.tiles[i + 1] = len(m.heads)
+    return mm.serialize(m)
+
+
 def main():
     os.makedirs(bp.WORK, exist_ok=True)
     maps = bp.unpack('2Map_data.amb', 'AMPC')
@@ -573,6 +693,8 @@ def main():
     open(bp.sub(maps, MAP), 'wb').write(build_map(raw))
     raw = open(bp.sub(maps, LAMP_MAP), 'rb').read()
     open(bp.sub(maps, LAMP_MAP), 'wb').write(build_lamps_484(raw))
+    raw = open(bp.sub(maps, CITY_MAP), 'rb').read()
+    open(bp.sub(maps, CITY_MAP), 'wb').write(build_stairs_483(raw))
     bp.pack('2Map_data.amb', 'AMPC', maps)
 
     automaps = bp.unpack('Save.00/Automap.amb', 'AMBR')
@@ -585,9 +707,10 @@ def main():
         open(bp.sub(labs, LAB), 'wb').write(lab_raw)
         bp.pack(rel, 'AMPC', labs)
 
-    lightning = amb.read_container(os.path.join(DATA, '3Object3D.amb'))[LIGHTNING_TEX]
-    lamp = amb.read_container(os.path.join(DATA, '3Object3D.amb'))[LAMP_TEX]
-    bp.amnp_set('2Object3D.amb', {LIGHTNING_TEX: lightning, LAMP_TEX: lamp})
+    objects3 = amb.read_container(os.path.join(DATA, '3Object3D.amb'))
+    files = {i: objects3[i] for i in (LIGHTNING_TEX, LAMP_TEX, PODEST_BASE_TEX)}
+    files[PODEST_TOP_TEX] = texture_from_png(PODEST_TOP_PNG, 32, 32)
+    bp.amnp_set('2Object3D.amb', files)
     bp.amnp_set('2Overlay3D.amb', {OVL_MONITOR_MAP: monitor_overlay()})
 
     write_texts()

@@ -1,0 +1,25 @@
+# Stairs of the western buildings on map 483 into map 484 and back (2026-12-19).
+# North-west (8,10) <-> 484 (8,9), south-west (8,30) <-> 484 (8,22). "state" has to show the target map and position.
+
+wait 2500
+cheat godmode
+cheat teleport 483 8 9 down
+wait 1000
+trigger 8 10 Move
+wait 1500
+state
+screenshot cws_nw
+trigger 8 8 Move
+wait 1500
+state
+cheat teleport 483 8 31 up
+wait 1000
+trigger 8 30 Move
+wait 1500
+state
+screenshot cws_sw
+trigger 8 21 Move
+wait 1500
+state
+wait 300
+exit

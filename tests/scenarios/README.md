@@ -70,7 +70,9 @@ entered from the upper room (which is also reachable from map 276).
 
 | Script | Case | Result 2026-12-13 |
 |---|---|---|
-| `central_temple_ring_puzzle.txt` | arrival over the 483 stairs, monitor (text, question, miniature map, automap with the lightning as traps), a map monitor (24,10), switches A/B turn the rings, lightning hurts and pushes back, lever 4 removes lightning, lever 5 adds the purple lightning and removes the monitor, used levers and the monitor deactivate their chains (event bits), portal 3 text | 11/11 |
+| `central_temple_ring_puzzle.txt` | arrival over the 483 stairs, monitor (text, question, miniature map, automap with the lightning as traps), a map monitor (24,10), switches A/B turn the rings, lightning hurts and pushes back, lever 4 removes lightning, lever 5 adds the purple lightning and removes the monitor, used levers and the monitor deactivate their chains (event bits), the teleporters are off until the podest took the plates | 11/11 (2026-12-19) |
+| `central_temple_podest.txt` | teleporters off at the start, eye and hand on the podest, plates can't be used in front of the podest, inserting the four plates on its tile (consumed, glob vars 490-493), finale (podest gone, glob var 494, event bit of chain 61), the teleporters work | 11/11 (2026-12-19) |
+| `city_west_stairs.txt` | stairs (8,10) and (8,30) of map 483 to 484 (8,9) and (8,22) and back, compare the positions printed by `state` | correct (2026-12-19) |
 
 Runs with `cheat godmode`: the lightning (50-74 damage) kills the single level 1 hero of the initial savegame.
 `key Up` does not move the party in 3D, so the tile events are started with `trigger x y Move` / `Hand`.

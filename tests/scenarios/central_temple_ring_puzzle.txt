@@ -136,13 +136,11 @@ wait 2500
 dismissall 8000
 state
 
-# portal 3
-cheat teleport 485 14 14 up
+# the teleporters are off until the podest took the four plates (see central_temple_podest.txt)
+cheat teleport 485 14 13 up
 wait 1200
 trigger 14 16 Move
-wait 1500
-screenshot ct_portal3
-dismissall 8000
+wait 1000
 state
 wait 500
 exit
