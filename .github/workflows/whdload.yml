@@ -1,4 +1,4 @@
-# Builds the WHDLoad slave and the WHDLoad packages of Ambermoon Advanced (whdload/build.sh) from the releases in
+# Builds the WHDLoad slave and the WHDLoad packages of Ambermoon Advanced (whdload/advanced.sh) from the releases in
 # releases/<language>/ambermoon_advanced_<language>_X.XX_extracted.lha.
 #
 # Trigger: a push to main that changes a release archive or whdload/ (the newest version in releases/), or by hand
@@ -65,7 +65,7 @@ jobs:
       - name: Build the slave
         env:
           PYTHON: python
-        run: bash whdload/build.sh slave "${{ steps.version.outputs.version }}" out
+        run: bash whdload/advanced.sh slave "${{ steps.version.outputs.version }}" out
 
       - uses: actions/upload-artifact@v6
         with:
@@ -90,7 +90,7 @@ jobs:
           path: out/slave
 
       - name: Build the packages
-        run: bash whdload/build.sh package "$VERSION" out
+        run: bash whdload/advanced.sh package "$VERSION" out
 
       - uses: actions/upload-artifact@v6
         with:

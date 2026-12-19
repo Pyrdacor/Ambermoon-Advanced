@@ -14,14 +14,18 @@ by hand. By hand: Actions -> whdload -> Run workflow, with a version.
   `patches_lists.i`, which the slave includes. It fails if the slave does not know the loader or another program of
   the release: then the slave needs new patches by hand.
 - `readme.py`: the ReadMe of the package (the one of Harry/Wepl with the versions and history of 2.4 and 2.5).
-- `build.sh slave|package|all X.XX [OUT]`: the slave (`OUT/slave`) and the packages
-  `OUT/Ambermoon-Advanced-X_XX-<Language>-WHDLoad.lha` (OUT: `releases/whdload`, ignored by git). The details are in
-  the script.
+- `build.sh slave SLAVE RELEASE...` and `build.sh package SLAVE DRAWER ARCHIVE RELEASE`: the slave of the given
+  extracted releases and an installed package of a release. Used by `advanced.sh` and by the workflow `whdload` of
+  [Pyrdacor/Ambermoon](https://github.com/Pyrdacor/Ambermoon), which checks out this folder: one slave for both
+  games. The details are in the script.
+- `advanced.sh slave|package|all X.XX [OUT]`: the slave (`OUT/slave`) and the packages
+  `OUT/Ambermoon-Advanced-X_XX-<Language>-WHDLoad.lha` of a version of Ambermoon Advanced (OUT: `releases/whdload`,
+  ignored by git).
 
-The package is installed already: the drawer `AmbermoonAdvanced` (copy it to the hard disk) with the slave, the icons
-and documents of the install of Harry/Wepl, the source of the slave (`src`) and the release (`data`). It needs WHDLoad
-18 or newer and a Kickstart 1.3 image for the Kickstart emulation (`Devs:Kickstarts/kick34005.A500` and
-`kick34005.A500.RTB`).
+The package is installed already: the drawer `AmbermoonAdvanced` (`Ambermoon` for Ambermoon, copy it to the hard disk)
+with the slave, the icons and documents of the install of Harry/Wepl, the source of the slave (`src`) and the release
+(`data`). It needs WHDLoad 18 or newer and a Kickstart 1.3 image for the Kickstart emulation
+(`Devs:Kickstarts/kick34005.A500` and `kick34005.A500.RTB`).
 
 WHDLoad writes the saved games to the disk when the game is left (write cache, see the option `NoWriteCache`): leave
 the game with "Quit" in the options or with the quit key F10, not with a reset.

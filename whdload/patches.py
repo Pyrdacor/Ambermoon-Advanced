@@ -1,4 +1,4 @@
-"""Finds the patches of the WHDLoad slave (ambermoon.asm) for the releases of Ambermoon Advanced.
+"""Finds the patches of the WHDLoad slave (ambermoon.asm) for releases of Ambermoon and Ambermoon Advanced.
 
     python patches.py OUT RELEASE...
 
