@@ -32,6 +32,7 @@ Each check prints `PASS`/`FAIL`, at the end a summary like
 | `yes` | answer a decision popup with yes (Return) |
 | `closewindow` | close the current window like the exit button (e.g. battle loot) |
 | `battlebg [index]` | print/check the combat background of the active battle |
+| `battlegroup [index]` | print/check the monster group of the active battle |
 | `log <text>` | print text |
 | `exit` | close the game (add a short `wait` before if a screenshot was taken) |
 
@@ -85,3 +86,12 @@ Runs with `cheat godmode`: the lightning (50-74 damage) kills the single level 1
 
 Negative control: with the map data before the fix (`26da832a`) the last part fails, nothing happens at the steering and var 468 stays 0.
 The rebels only speak moranian, so the script uses `cheat netsrak`. The guards are beaten with the win cheat.
+
+## Random battles on the Morag world maps (513, 515, 516, 518, 522, 523, 526, 528)
+
+| Script | Case | Result 2026-12-21 |
+|---|---|---|
+| `morag_random_battles.txt` | walking with the arrow keys through a nest on 515 starts group 86, tiles outside the nests start nothing, on every map one nest of each group starts the right battle group (86, 155, 174, 175) | 16/16 |
+
+Needs the script command `battlegroup` (Ambermoon.net master, 2026-12-21). The nests trigger with 10% per step, so
+the script triggers each nest tile up to 60 times; the chance that no battle starts is below 0.2%.

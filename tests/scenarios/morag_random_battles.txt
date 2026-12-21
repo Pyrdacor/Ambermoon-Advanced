@@ -1,0 +1,1456 @@
+# Random battle nests on the Morag world maps (2026-12-21).
+# First: walking with the arrow keys through the nest (6,25) on 515 starts group 86 (walkto does not work on world maps,
+# there is no path finding there), and tiles outside the nests start nothing. Then on every map one nest of each battle
+# group is triggered (Dice 10% -> Battle) until the battle starts, and the group is checked (command battlegroup).
+wait 2000
+cheat godmode
+
+# walk with the arrow keys between (6,26) and (17,26) through the nest (6,25) = tiles 4-8 / 23-27
+goto 515 17 26
+wait 1500
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+battlegroup
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+battlegroup
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+battlegroup
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+battlegroup
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+battlegroup
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+battlegroup
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+battlegroup
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+battlegroup
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+key Left
+wait 350
+battlegroup
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+key Right
+wait 350
+battlegroup
+state
+waitbattle 3000 optional
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# outside the nests
+goto 515 25 16
+wait 1500
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+trigger 25 16 Move
+waitbattle 1500 optional
+battlegroup
+
+
+
+# map 513, nest (25,25), group 86
+goto 513 21 25
+wait 1500
+waitidle 5000
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+waitbattle 5000
+battlegroup 86
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 513, nest (45,25), group 155
+goto 513 41 25
+wait 1500
+waitidle 5000
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+waitbattle 5000
+battlegroup 155
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 515, nest (25,26), group 86
+goto 515 21 26
+wait 1500
+waitidle 5000
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+waitbattle 5000
+battlegroup 86
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 515, nest (45,26), group 155
+goto 515 41 26
+wait 1500
+waitidle 5000
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+trigger 45 26 Move
+waitbattle 5000
+battlegroup 155
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 516, nest (25,25), group 174
+goto 516 21 25
+wait 1500
+waitidle 5000
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+waitbattle 5000
+battlegroup 174
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 516, nest (45,29), group 175
+goto 516 41 29
+wait 1500
+waitidle 5000
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+trigger 45 29 Move
+waitbattle 5000
+battlegroup 175
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 518, nest (30,25), group 174
+goto 518 26 25
+wait 1500
+waitidle 5000
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+trigger 30 25 Move
+waitbattle 5000
+battlegroup 174
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 518, nest (6,36), group 175
+goto 518 2 36
+wait 1500
+waitidle 5000
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+trigger 6 36 Move
+waitbattle 5000
+battlegroup 175
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 522, nest (25,25), group 155
+goto 522 21 25
+wait 1500
+waitidle 5000
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+trigger 25 25 Move
+waitbattle 5000
+battlegroup 155
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 522, nest (45,25), group 86
+goto 522 41 25
+wait 1500
+waitidle 5000
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+trigger 45 25 Move
+waitbattle 5000
+battlegroup 86
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 523, nest (22,28), group 155
+goto 523 18 28
+wait 1500
+waitidle 5000
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+trigger 22 28 Move
+waitbattle 5000
+battlegroup 155
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 523, nest (45,28), group 86
+goto 523 41 28
+wait 1500
+waitidle 5000
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+trigger 45 28 Move
+waitbattle 5000
+battlegroup 86
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 526, nest (25,26), group 174
+goto 526 21 26
+wait 1500
+waitidle 5000
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+trigger 25 26 Move
+waitbattle 5000
+battlegroup 174
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 526, nest (25,6), group 175
+goto 526 21 6
+wait 1500
+waitidle 5000
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+trigger 25 6 Move
+waitbattle 5000
+battlegroup 175
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 528, nest (25,23), group 155
+goto 528 21 23
+wait 1500
+waitidle 5000
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+trigger 25 23 Move
+waitbattle 5000
+battlegroup 155
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+# map 528, nest (26,45), group 86
+goto 528 22 45
+wait 1500
+waitidle 5000
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+trigger 26 45 Move
+waitbattle 5000
+battlegroup 86
+wait 500
+cheat win
+wait 3000
+closewindow
+wait 1500
+waitidle 8000
+
+wait 300
+exit
